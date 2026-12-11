@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Star Unisex Salon - IIT Madras</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0b0c10;
+      color: #ffffff;
+      padding-bottom: 105px;
+    }
+
+    /* Header Card matching user's exact screenshot */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .header-card {
+      background: linear-gradient(145deg, #2b1114 0%, #1a0d0f 100%);
+      border: 1.5px solid #592329;
+      border-radius: 20px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      margin-bottom: 16px;
+    }
+    .logo-wrap {
+      width: 82px;
+      height: 82px;
+      min-width: 82px;
+      background: #050505;
+      border-radius: 50%;
+      border: 2.5px solid #7f4f42;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.3);
+    }
+    .header-info h1 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .header-info .timing {
+      font-size: 0.88rem;
+      color: #fcd34d;
+      font-style: italic;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    .header-info .contact {
+      font-size: 0.9rem;
+      color: #f87171;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    /* Appointment Details Card */
+    .form-card {
+      background: #14161f;
+      border: 1px solid #282c3d;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .form-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .form-heading::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: #ef4444;
+      border-radius: 4px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .f-group { margin-bottom: 10px; }
+    .f-group.full { grid-column: 1 / -1; }
+    .f-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #d1d5db;
+      margin-bottom: 5px;
+    }
+    .f-group label span { color: #ef4444; }
+    .f-group input {
+      width: 100%;
+      background: #1e2029;
+      border: 1px solid #323648;
+      color: #fff;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .f-group input::placeholder { color: #6b7280; font-style: italic; }
+    .f-group input:focus { border-color: #ef4444; }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
+
+    /* Search Input */
+    .search-box {
+      width: 100%;
+      background: #14161f;
+      border: 1px solid #2a2e3f;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 24px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-box:focus { border-color: #e11d48; }
+
+    /* Category Pills */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-pill {
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 22px;
+      background: #181a24;
+      border: 1px solid #2c3042;
+      color: #d1d5db;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-pill.active {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.4);
+    }
+
+    /* Category Card Themes */
+    .cat-card {
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-bottom: 18px;
+    }
+    .cat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+    .cat-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .cat-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 14px;
+    }
+
+    /* Theme 1: Gold / Amber (Hair Cut +5% GST) */
+    .theme-gold { background: #16130b; border: 1px solid #594414; }
+    .theme-gold .cat-title { color: #f59e0b; }
+    .theme-gold .cat-badge { background: rgba(245, 158, 11, 0.15); border: 1px solid #785a1a; color: #fbbf24; }
+    .theme-gold .item-row { background: #141414; border: 1px solid #29251c; }
+    .theme-gold .chk-box { border-color: #f59e0b; }
+    .theme-gold .item-row.selected .chk-box { background: #f59e0b; }
+    .theme-gold .price-pill { border: 1px solid #785a1a; color: #fbbf24; background: rgba(245, 158, 11, 0.08); }
+
+    /* Theme 2: Cyan / Blue (Hair Color, Spa & Straightening) */
+    .theme-cyan { background: #0c161d; border: 1px solid #164e63; }
+    .theme-cyan .cat-title { color: #38bdf8; }
+    .theme-cyan .cat-badge { background: rgba(56, 189, 248, 0.15); border: 1px solid #1e607a; color: #7dd3fc; }
+    .theme-cyan .item-row { background: #12151a; border: 1px solid #1b2c38; }
+    .theme-cyan .chk-box { border-color: #38bdf8; }
+    .theme-cyan .item-row.selected .chk-box { background: #38bdf8; }
+    .theme-cyan .price-pill { border: 1px solid #1e607a; color: #38bdf8; background: rgba(56, 189, 248, 0.08); }
+
+    /* Theme 3: Red / Crimson (Combo Offers) */
+    .theme-red { background: #180d11; border: 1px solid #5c1d2c; }
+    .theme-red .cat-title { color: #fb7185; }
+    .theme-red .cat-badge { background: rgba(244, 63, 94, 0.15); border: 1px solid #7f253a; color: #fda4af; }
+    .theme-red .item-row { background: #141316; border: 1px solid #2e1d23; }
+    .theme-red .chk-box { border-color: #f43f5e; }
+    .theme-red .item-row.selected .chk-box { background: #f43f5e; }
+    .theme-red .price-pill { border: 1px solid #7f253a; color: #fb7185; background: rgba(244, 63, 94, 0.08); }
+
+    /* Theme 4: Indigo / Teal (Facial Price) */
+    .theme-indigo { background: #0e1222; border: 1px solid #273469; }
+    .theme-indigo .cat-title { color: #818cf8; }
+    .theme-indigo .cat-badge { background: rgba(129, 140, 248, 0.15); border: 1px solid #37468a; color: #a5b4fc; }
+    .theme-indigo .item-row { background: #13151f; border: 1px solid #202742; }
+    .theme-indigo .chk-box { border-color: #818cf8; }
+    .theme-indigo .item-row.selected .chk-box { background: #818cf8; }
+    .theme-indigo .price-pill { border: 1px solid #37468a; color: #818cf8; background: rgba(129, 140, 248, 0.08); }
+
+    /* Theme 5: Orange (Oil Massage & Treatments) */
+    .theme-orange { background: #18110b; border: 1px solid #633814; }
+    .theme-orange .cat-title { color: #fb923c; }
+    .theme-orange .cat-badge { background: rgba(251, 146, 60, 0.15); border: 1px solid #7c4618; color: #fdba74; }
+    .theme-orange .item-row { background: #141312; border: 1px solid #2e2218; }
+    .theme-orange .chk-box { border-color: #fb923c; }
+    .theme-orange .item-row.selected .chk-box { background: #fb923c; }
+    .theme-orange .price-pill { border: 1px solid #7c4618; color: #fb923c; background: rgba(251, 146, 60, 0.08); }
+
+    /* Theme 6: Emerald Green (Grooming Packages) */
+    .theme-green { background: #0b1812; border: 1px solid #145338; }
+    .theme-green .cat-title { color: #34d399; }
+    .theme-green .cat-badge { background: rgba(52, 211, 153, 0.15); border: 1px solid #196746; color: #6ee7b7; }
+    .theme-green .item-row { background: #121614; border: 1px solid #1a2e25; }
+    .theme-green .chk-box { border-color: #34d399; }
+    .theme-green .item-row.selected .chk-box { background: #34d399; }
+    .theme-green .price-pill { border: 1px solid #196746; color: #34d399; background: rgba(52, 211, 153, 0.08); }
+
+    /* Theme 7: Purple / Pink (Every Day Packages) */
+    .theme-purple { background: #150e1c; border: 1px solid #4c1d6e; }
+    .theme-purple .cat-title { color: #c084fc; }
+    .theme-purple .cat-badge { background: rgba(192, 132, 252, 0.15); border: 1px solid #63268f; color: #d8b4fe; }
+    .theme-purple .item-row { background: #141218; border: 1px solid #291d36; }
+    .theme-purple .chk-box { border-color: #c084fc; }
+    .theme-purple .item-row.selected .chk-box { background: #c084fc; }
+    .theme-purple .price-pill { border: 1px solid #63268f; color: #c084fc; background: rgba(192, 132, 252, 0.08); }
+
+    /* Service Item Row */
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+      gap: 12px;
+    }
+    .item-row:last-child { margin-bottom: 0; }
+    .item-row:active { transform: scale(0.985); }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .chk-box {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: 2px solid #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .chk-box svg {
+      display: none;
+      width: 14px;
+      height: 14px;
+      stroke: #000;
+      stroke-width: 3;
+      fill: none;
+    }
+    .item-row.selected .chk-box svg { display: block; }
+    .item-text {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #f3f4f6;
+      line-height: 1.35;
+    }
+    .item-sub {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+    .price-pill {
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    /* Thermal Paper Receipt */
+    .thermal-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    .thermal-paper {
+      width: 310px;
+      background: #ffffff;
+      color: #000000;
+      padding: 18px 14px;
+      font-family: "Courier New", Courier, monospace;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      border-top: 2px dashed #888;
+      border-bottom: 2px dashed #888;
+    }
+    .t-center { text-align: center; }
+    .t-logo {
+      width: 58px;
+      height: 58px;
+      background: #000;
+      margin: 4px auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .t-title { font-size: 1.2rem; font-weight: 700; line-height: 1.2; margin-top: 4px; }
+    .t-sub { font-size: 0.88rem; font-weight: 700; margin: 2px 0; }
+    .t-line { border-top: 1px dashed #000; margin: 8px 0; }
+    .t-solid { border-top: 1.5px solid #000; margin: 8px 0; }
+    .t-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin: 3px 0;
+    }
+    .t-item-name { font-weight: 700; font-size: 0.85rem; margin-top: 5px; }
+    .t-total { font-size: 1.05rem; font-weight: 700; }
+
+    .print-btn {
+      width: 310px;
+      margin-top: 12px;
+      background: #1f2937;
+      color: #e5e7eb;
+      border: 1px solid #374151;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #111217;
+      border-top: 1.5px solid #7f1d1d;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 999;
+    }
+    .bar-left {
+      display: flex;
+      flex-direction: column;
+    }
+    .bar-count {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+    .bar-total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .bar-total span { color: #f87171; }
+    .clear-btn {
+      background: #22252e;
+      color: #d1d5db;
+      border: 1px solid #374151;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wa-book-btn {
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #thermalReceipt, #thermalReceipt * { visibility: visible; }
+      #thermalReceipt { position: absolute; left: 0; top: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Header Card matching your screenshot -->
+    <div class="header-card">
+      <div class="logo-wrap">
+        <svg width="60" height="60" viewBox="0 0 100 100">
+          <polygon points="52,10 63,36 92,36 69,53 78,80 52,63 26,80 35,53 12,36 41,36" fill="none" stroke="#9ca3af" stroke-width="5.5"/>
+          <path d="M22,40 L52,40 L36,68 L24,68 L36,48 L22,48 Z" fill="#ef4444"/>
+        </svg>
+      </div>
+      <div class="header-info">
+        <h1>7 STAR UNISEX SALON - IIT MADRAS</h1>
+        <div class="timing">Timing: 08:00 AM - 09:00 PM</div>
+        <div class="contact">M.Mani: 9841418413</div>
+      </div>
+    </div>
+
+    <!-- Appointment Details Card -->
+    <div class="form-card" id="bookingCard">
+      <div class="form-heading">Appointment Details</div>
+      <div class="form-grid">
+        <div class="f-group full">
+          <label>Your Name <span>*</span></label>
+          <input type="text" id="custName" placeholder="Enter your name" oninput="updateReceipt()">
+        </div>
+        <div class="f-group full">
+          <label>Mobile Number</label>
+          <input type="tel" id="custMobile" placeholder="e.g. 9841418413" oninput="updateReceipt()">
+        </div>
+        <div class="f-group">
+          <label>Date <span>*</span></label>
+          <input type="date" id="bookDate" onchange="updateReceipt()">
+        </div>
+        <div class="f-group">
+          <label>Timing (08:00 AM - 09:00 PM) <span>*</span></label>
+          <input type="time" id="bookTime" onchange="updateReceipt()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search service..." oninput="renderMenu()">
+
+    <!-- Filter Pills -->
+    <div class="tabs" id="filterTabs">
+      <button class="tab-pill active" onclick="setFilter('all', this)">All Services</button>
+      <button class="tab-pill" onclick="setFilter('cat-hair', this)">Hair Cut</button>
+      <button class="tab-pill" onclick="setFilter('cat-color', this)">Hair Color &amp; Spa</button>
+      <button class="tab-pill" onclick="setFilter('cat-combo', this)">Combo Offers</button>
+      <button class="tab-pill" onclick="setFilter('cat-facial', this)">Facial Price</button>
+      <button class="tab-pill" onclick="setFilter('cat-oil', this)">Oil Massage</button>
+      <button class="tab-pill" onclick="setFilter('cat-pkg', this)">Packages</button>
+      <button class="tab-pill" onclick="setFilter('cat-everyday', this)">Every Day Pkg</button>
+    </div>
+
+    <!-- Menu List -->
+    <div id="menuContainer"></div>
+
+    <!-- Thermal Paper Receipt -->
+    <div class="thermal-section">
+      <div class="thermal-paper" id="thermalReceipt">
+        <div style="text-align:right; font-size:0.78rem;">Invoice: <span id="invNo">72</span></div>
+        <div class="t-center" style="font-size:0.9rem; font-weight:700;">Invoice</div>
+        <div class="t-logo">
+          <svg width="45" height="45" viewBox="0 0 100 100">
+            <polygon points="52,10 63,36 92,36 69,53 78,80 52,63 26,80 35,53 12,36 41,36" fill="none" stroke="#9ca3af" stroke-width="6"/>
+            <path d="M22,40 L52,40 L36,68 L24,68 L36,48 L22,48 Z" fill="#ef4444"/>
+          </svg>
+        </div>
+        <div class="t-center t-title">7 Star Unisex Salon</div>
+        <div class="t-center t-sub">IIT MADRAS</div>
+        <div class="t-center" style="font-size:0.85rem;">MO: 9841418413</div>
+        <div class="t-center" style="font-size:0.82rem; margin-top:4px;">Customer: <span id="rName">Walk-in</span></div>
+        <div class="t-center" style="font-size:0.82rem;" id="rMobRow"></div>
+        <div class="t-center" style="font-size:0.82rem;">Date: <span id="rDate">--/--/----</span></div>
+        <div class="t-center" style="font-size:0.82rem;">Time: <span id="rTime">--:--</span></div>
+
+        <div class="t-line"></div>
+        <div class="t-row" style="font-weight:700;">
+          <span>Qty</span>
+          <span>Price</span>
+          <span>Amount</span>
+        </div>
+        <div class="t-line"></div>
+
+        <div id="rItems">
+          <div class="t-center" style="font-size:0.8rem; color:#555; padding:10px 0;">No service selected</div>
+        </div>
+
+        <div class="t-line"></div>
+        <div class="t-row"><span>Product Total:</span><span id="rSubTotal">0</span></div>
+        <div class="t-row"><span>Taxable (5% GST):</span><span id="rTaxable">0</span></div>
+        <div class="t-row"><span>Total Tax (5%):</span><span id="rTax">0</span></div>
+        <div class="t-solid"></div>
+        <div class="t-row t-total"><span>Total Amount:</span><span>₹ <span id="rGrandTotal">0</span></span></div>
+        <div class="t-solid"></div>
+        <div class="t-center" style="font-weight:700; font-size:0.95rem; margin-top:6px;">Thank You &amp; Visit Again!</div>
+      </div>
+
+      <button class="print-btn" onclick="window.print()">🖨️ Print / Save Thermal Bill</button>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Bar -->
+  <div class="bottom-bar">
+    <div class="bar-left">
+      <div class="bar-count"><span id="barCount">0</span> services selected</div>
+      <div class="bar-total">Total: <span>₹<span id="barTotal">0</span></span></div>
+    </div>
+    <button class="clear-btn" onclick="clearCart()">Clear</button>
+    <button class="wa-book-btn" onclick="sendWhatsApp()">Book on<br>WhatsApp</button>
+  </div>
+
+  <script>
+    const menuData = [
+      {
+        id: "cat-hair",
+        title: "Hair Cut & Shaving",
+        theme: "theme-gold",
+        gst: true,
+        items: [
+          { id: "h1", name: "0 Trimming", price: 50 },
+          { id: "h2", name: "Hair Cut Normal", price: 80 },
+          { id: "h3", name: "Shaving Foam", price: 70 },
+          { id: "h4", name: "Hair Cutting & Foam Shaving", price: 150 },
+          { id: "h5", name: "Hair Style Modern", price: 100 },
+          { id: "h6", name: "Beard Setting & French Beard", price: 70 },
+          { id: "h7", name: "Hair Cut & Shampoo", price: 130 },
+          { id: "h8", name: "Shampoo Setting Only", price: 50 },
+          { id: "h9", name: "Master Cut", price: 70 },
+          { id: "h10", name: "Baby Cut", price: 150 },
+          { id: "h11", name: "Pop Cut", price: 150 },
+          { id: "h12", name: "Mushroom Cut", price: 150 }
+        ]
+      },
+      {
+        id: "cat-color",
+        title: "Hair Color, Spa & Straightening",
+        theme: "theme-cyan",
+        gst: false,
+        items: [
+          { id: "hc1", name: "Garnier (No Ammonia)", price: 200 },
+          { id: "hc2", name: "Any Herbal", price: 150 },
+          { id: "hc3", name: "Garnier Indola Matrix Ammonia", price: 200 },
+          { id: "hc4", name: "(Mijural Loreal)", price: 350 },
+          { id: "hc5", name: "(Instant 5 Min)", price: 300 },
+          { id: "hc6", name: "Dreamronor 9 Fine", price: 300 },
+          { id: "hc7", name: "Loreal (No Ammonia)", price: 500 },
+          { id: "hc8", name: "Bigen Loreal Innova / Revlon (No Ammonia)", price: 600 },
+          { id: "hc9", name: "Mehanti", price: 150 },
+          { id: "hc10", name: "Hair Straightening", price: 1500, desc: "Price Range: ₹1500 to ₹3000" },
+          { id: "hc11", name: "Hair Spa", price: 250 },
+          { id: "hc12", name: "Oil Spa", price: 200 }
+        ]
+      },
+      {
+        id: "cat-combo",
+        title: "Special Combo Offers",
+        theme: "theme-red",
+        gst: false,
+        items: [
+          { id: "c1", name: "Hair Cut + Beard Setting + D-Tan", price: 499 },
+          { id: "c2", name: "Hair Cut + D-Tan", price: 449 },
+          { id: "c3", name: "D-Tan Only", price: 399 },
+          { id: "c4", name: "Hair Cut + Beard Setting + Mini Facial", price: 389 },
+          { id: "c5", name: "Hair Cut + Beard Setting + Hair Spa", price: 666 },
+          { id: "c6", name: "Hair Cut + Beard + Oil Massage", price: 299 },
+          { id: "c7", name: "Hair Cut + Beard + Oil Massage + Mini Facial", price: 555 },
+          { id: "c8", name: "Hair Cut + Beard Setting + Head Massage + Mini Facial", price: 449 },
+          { id: "c9", name: "Hair Cut + Head Massage + Mini Facial", price: 349 },
+          { id: "c10", name: "Hair Cut + Beard + Hair Spa + Hair Wash + Hair Dry Set", price: 599 },
+          { id: "c11", name: "Everything Get Package", price: 699, desc: "Hair Cut + Beard + Head Massage + Hair Wash + Normal Facial + Hair Dryer + Hair Set" }
+        ]
+      },
+      {
+        id: "cat-facial",
+        title: "Facial Price",
+        theme: "theme-indigo",
+        gst: false,
+        items: [
+          { id: "f1", name: "1. Only Face Wash", price: 60 },
+          { id: "f2", name: "2. Scrub (Only)", price: 80 },
+          { id: "f3", name: "3. Face Massage (Only)", price: 80 },
+          { id: "f4", name: "4. Face Pack", price: 80 },
+          { id: "f5", name: "5. Face Clean Up & Mini Facial", price: 200 },
+          { id: "f5b", name: "Natural Fruit", price: 1000 },
+          { id: "f6", name: "6. Fruit Bleach", price: 300 },
+          { id: "f7", name: "7. Normal Facial", price: 400 },
+          { id: "f8", name: "8. Fruit Facial Nature", price: 450 },
+          { id: "f9", name: "9. Silver Facial", price: 600 },
+          { id: "f10", name: "10. Banana Facial", price: 550 },
+          { id: "f11", name: "11. Papaya Facial", price: 600 },
+          { id: "f12", name: "12. Pearl Facial", price: 600 },
+          { id: "f13", name: "13. D-Tan Face Pack", price: 400 },
+          { id: "f14", name: "14. Fairness", price: 700 },
+          { id: "f15", name: "15. Dry Fruit", price: 700 },
+          { id: "f16", name: "16. Biotique Facial", price: 800 },
+          { id: "f17", name: "17. Wine Facial", price: 800 },
+          { id: "f18", name: "18. Diamond Facial", price: 1000 },
+          { id: "f19", name: "19. Shahnaz All Herbal", price: 1000 },
+          { id: "f20", name: "20. Anti Aging", price: 800 },
+          { id: "f21", name: "21. Gold Facial", price: 1500 },
+          { id: "f22", name: "22. Banjaras Facial", price: 1000 },
+          { id: "f23", name: "23. Anti Pollution and Pimple", price: 800 },
+          { id: "f24", name: "24. Aroma Therapy", price: 800, desc: "Range: ₹800 - ₹1000" },
+          { id: "f25", name: "25. O3+ Facial", price: 1000, desc: "Range: ₹1000 - ₹3000" },
+          { id: "f26", name: "26. Ozone Facial", price: 800, desc: "Range: ₹800 - ₹2000" },
+          { id: "f27", name: "27. Jovees Facial", price: 700, desc: "Range: ₹700 - ₹1000" },
+          { id: "f28", name: "28. Shahnaz Gold", price: 2500 }
+        ]
+      },
+      {
+        id: "cat-oil",
+        title: "Oil Massage & Treatments",
+        theme: "theme-orange",
+        gst: false,
+        items: [
+          { id: "o1", name: "Shahnaz (Professional Oil)", price: 200 },
+          { id: "o2", name: "Almond (Root Strong)", price: 150 },
+          { id: "o3", name: "Olive Oil (Root Black Shine)", price: 150 },
+          { id: "o4", name: "Hair Wash Only", price: 60 },
+          { id: "o5", name: "Navaratna (Total Body Cool)", price: 130 },
+          { id: "o6", name: "Amla (Hair Fall Stopped)", price: 130 },
+          { id: "o7", name: "Gingelly Oil (Body & Eyes Cool)", price: 130 },
+          { id: "o8", name: "Coconut Oil (Hair Healthy)", price: 130 },
+          { id: "o9", name: "All Oil Hot Extra", price: 50 },
+          { id: "o10", name: "Steaming", price: 50 },
+          { id: "o11", name: "Dandruff Treatment", price: 500, desc: "Range: ₹500 - ₹800" },
+          { id: "o12", name: "1 Sitting Hair Fall Treatment", price: 500, desc: "Including Steam" },
+          { id: "o13", name: "Warts & Pimple", price: 50, desc: "Range: ₹50 - ₹200" },
+          { id: "o14", name: "Ear Punching", price: 100 }
+        ]
+      },
+      {
+        id: "cat-pkg",
+        title: "Grooming Packages",
+        theme: "theme-green",
+        gst: false,
+        items: [
+          { id: "p1", name: "Package 1: Hair Cut + Shaving + Cleansing Face Wash", price: 350 },
+          { id: "p2", name: "Package 2: Hair Cut + Shaving + Hair Wash + Face Wash", price: 400 },
+          { id: "p3", name: "Package 3: Hair Cut + Shaving + Face Pack + Oil Massage", price: 400 },
+          { id: "p4", name: "Package 4: Hair Cut + Shaving + Fruit Bleach Herbal", price: 450 },
+          { id: "p5", name: "Package 5: Hair Cut & Shaving + Fruit Bleach + Fruit Facial", price: 950 },
+          { id: "p6", name: "Package 6: Hair Cut & Shaving + Head Massage + Face Bleach Fruit + Facial Fruit", price: 1000 },
+          { id: "p7", name: "Package 7: Hair Cut & Shaving + No Ammonia Black (Loreal) with Hair Wash", price: 800 },
+          { id: "p8", name: "Package 8: Hair Cut & Shaving + Anti Dandruff Treatment + Hair Wash", price: 650 }
+        ]
+      },
+      {
+        id: "cat-everyday",
+        title: "Every Day Packages",
+        theme: "theme-purple",
+        gst: false,
+        items: [
+          { id: "e1", name: "Every Day 1: Hair Cut + Shaving + Herbal Oil Massage + Herbal Dye Black + Herbal Bleach + Fruit Herbal Facial", price: 1000 },
+          { id: "e2", name: "Every Day 2: Hair Cut + Hair Spa + Fruit Facial", price: 950 },
+          { id: "e3", name: "Every Day 3: Hair Cut + Shaving + Almond Oil Massage + No Ammonia Black + Pearl Facial", price: 1099 },
+          { id: "e4", name: "Every Day 4: Hair Cut + Shaving + Shahnaz Oil Massage + Fruit Bleach + Facial Whitening + Loreal Color", price: 1999 },
+          { id: "e5", name: "Every Day 5: Hair Cut + Shaving + Loreal Coloring + Detan Bleach + Gold Facial + Shahnaz Oil Massage", price: 2199 }
+        ]
+      }
+    ];
+
+    let selectedIds = new Set();
+    let activeCategory = "all";
+
+    window.onload = () => {
+      const now = new Date();
+      document.getElementById("bookDate").value = now.toISOString().split("T")[0];
+      document.getElementById("bookTime").value = now.toTimeString().slice(0,5);
+      document.getElementById("invNo").innerText = Math.floor(100 + Math.random() * 900);
+      renderMenu();
+      updateReceipt();
+    };
+
+    function setFilter(catId, btn) {
+      activeCategory = catId;
+      document.querySelectorAll(".tab-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const container = document.getElementById("menuContainer");
+      container.innerHTML = "";
+
+      menuData.forEach(cat => {
+        if (activeCategory !== "all" && cat.id !== activeCategory) return;
+
+        const filtered = cat.items.filter(item =>
+          item.name.toLowerCase().includes(query) ||
+          (item.desc && item.desc.toLowerCase().includes(query))
+        );
+        if (filtered.length === 0) return;
+
+        let html = `<div class="cat-card ${cat.theme}">
+          <div class="cat-top">
+            <span class="cat-title">${cat.title}</span>
+            <span class="cat-badge">${cat.gst ? '+5% GST' : 'No GST'}</span>
+          </div>`;
+
+        filtered.forEach(item => {
+          const isSelected = selectedIds.has(item.id);
+          html += `<div class="item-row ${isSelected ? 'selected' : ''}" onclick="toggleItem('${item.id}')">
+            <div class="item-left">
+              <div class="chk-box">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <div>
+                <div class="item-text">${item.name}</div>
+                ${item.desc ? `<div class="item-sub">${item.desc}</div>` : ''}
+              </div>
+            </div>
+            <div class="price-pill">₹${item.price}</div>
+          </div>`;
+        });
+
+        html += `</div>`;
+        container.innerHTML += html;
+      });
+    }
+
+    function toggleItem(id) {
+      if (selectedIds.has(id)) {
+        selectedIds.delete(id);
+      } else {
+        selectedIds.add(id);
+      }
+      renderMenu();
+      updateReceipt();
+    }
+
+    function clearCart() {
+      selectedIds.clear();
+      renderMenu();
+      updateReceipt();
+    }
+
+    function formatDate(dStr) {
+      if (!dStr) return "--/--/----";
+      const [y, m, d] = dStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatTime(tStr) {
+      if (!tStr) return "--:--";
+      let [h, m] = tStr.split(":");
+      h = parseInt(h);
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${m} ${ampm}`;
+    }
+
+    function getSelectedItems() {
+      const list = [];
+      menuData.forEach(cat => {
+        cat.items.forEach(it => {
+          if (selectedIds.has(it.id)) {
+            list.push({ ...it, gst: cat.gst });
+          }
+        });
+      });
+      return list;
+    }
+
+    function updateReceipt() {
+      const name = document.getElementById("custName").value.trim() || "Walk-in";
+      const mobile = document.getElementById("custMobile").value.trim();
+      const date = formatDate(document.getElementById("bookDate").value);
+      const time = formatTime(document.getElementById("bookTime").value);
+
+      document.getElementById("rName").innerText = name;
+      document.getElementById("rMobRow").innerText = mobile ? `Mob: ${mobile}` : "";
+      document.getElementById("rDate").innerText = date;
+      document.getElementById("rTime").innerText = time;
+
+      const items = getSelectedItems();
+      const rItems = document.getElementById("rItems");
+
+      document.getElementById("barCount").innerText = items.length;
+
+      if (items.length === 0) {
+        rItems.innerHTML = `<div class="t-center" style="font-size:0.8rem; color:#555; padding:10px 0;">No service selected</div>`;
+        document.getElementById("rSubTotal").innerText = "0";
+        document.getElementById("rTaxable").innerText = "0";
+        document.getElementById("rTax").innerText = "0";
+        document.getElementById("rGrandTotal").innerText = "0";
+        document.getElementById("barTotal").innerText = "0";
+        return;
+      }
+
+      let subTotal = 0;
+      let taxableAmt = 0;
+      let html = "";
+
+      items.forEach(it => {
+        subTotal += it.price;
+        if (it.gst) taxableAmt += it.price;
+
+        html += `<div class="t-item-name">${it.name} ${it.gst ? '(5% GST)' : ''}</div>
+          <div class="t-row">
+            <span>1</span>
+            <span>${it.price}</span>
+            <span>${it.price}</span>
+          </div>`;
+      });
+
+      const tax = Math.round(taxableAmt * 0.05);
+      const grandTotal = subTotal + tax;
+
+      rItems.innerHTML = html;
+      document.getElementById("rSubTotal").innerText = subTotal;
+      document.getElementById("rTaxable").innerText = taxableAmt;
+      document.getElementById("rTax").innerText = tax;
+      document.getElementById("rGrandTotal").innerText = grandTotal;
+      document.getElementById("barTotal").innerText = grandTotal;
+    }
+
+    function sendWhatsApp() {
+      const items = getSelectedItems();
+      if (items.length === 0) {
+        alert("Please select at least one service first!");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const mobile = document.getElementById("custMobile").value.trim();
+      const date = formatDate(document.getElementById("bookDate").value);
+      const time = formatTime(document.getElementById("bookTime").value);
+
+      let subTotal = 0;
+      let taxableAmt = 0;
+      let itemLines = "";
+
+      items.forEach((it, idx) => {
+        subTotal += it.price;
+        if (it.gst) taxableAmt += it.price;
+        itemLines += `${idx + 1}. ${it.name} = ₹${it.price}\n`;
+      });
+
+      const tax = Math.round(taxableAmt * 0.05);
+      const grandTotal = subTotal + tax;
+
+      const msg = `*7 STAR UNISEX SALON - IIT MADRAS*\nM.Mani: 9841418413\n\n*NEW BOOKING INVOICE*\n*Name:* ${name}${mobile ? `\n*Mobile:* ${mobile}` : ""}\n*Date:* ${date}\n*Time:* ${time}\n\n*Selected Services:*\n${itemLines}--------------------------\nProduct Total: ₹${subTotal}\nGST (5% on Hair Cut): ₹${tax}\n*Grand Total: ₹${grandTotal}*\n\nThank You & Visit Again!`;
+
+      const waUrl = `https://wa.me/918925262666?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+    }
+  </script>
+</body>
+</html>
